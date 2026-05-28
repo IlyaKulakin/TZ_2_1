@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Приложение «Часы»</title>
+
+    <style type="text/css">
+        #times {
+            color: lime;
+            font-size: 76pt;
+            text-align: center;
+        }
+    </style>
+
+    <script type="text/javascript">
+
+        function FullTime(i) {
+            if (i < 10) {
+                i = "0" + i;
+            }
+            return i;
+        }
+
+        function startTime() {
+            var d = new Date();
+            var h = d.getHours();
+            var m = d.getMinutes();
+            var s = d.getSeconds();
+            
+            m = FullTime(m);
+            s = FullTime(s);
+            
+            document.getElementById('times').innerHTML = h + ":" + m + ":" + s;
+
+            t = setTimeout(startTime, 500);
+        }
+    </script>
+</head>
+
+<body onload="startTime()" style="background-color: purple">
+    <h1 id="times"></h1>
+</body>
+</html>
